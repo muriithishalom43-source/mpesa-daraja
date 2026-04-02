@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M-Pesa Daraja Sandbox Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <h1>M-Pesa Daraja Sandbox Demo</h1>
+      <p class="subtitle">
+        Legal study/testing project using Safaricom sandbox only.
+      </p>
+
+      <form id="paymentForm">
+        <label for="phone">Phone Number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="text"
+          placeholder="07XXXXXXXX or 2547XXXXXXXX"
+          required
+        />
+
+        <label for="amount">Amount (KES)</label>
+        <input
+          id="amount"
+          name="amount"
+          type="number"
+          min="1"
+          value="1"
+          required
+        />
+
+        <label for="account_reference">Account Reference</label>
+        <input
+          id="account_reference"
+          name="account_reference"
+          type="text"
+          value="StudyTest"
+          maxlength="12"
+        />
+
+        <label for="transaction_desc">Transaction Description</label>
+        <input
+          id="transaction_desc"
+          name="transaction_desc"
+          type="text"
+          value="Sandbox Test"
+          maxlength="13"
+        />
+
+        <button type="submit">Send STK Push</button>
+      </form>
+
+      <div id="status" class="status hidden"></div>
+
+      <div class="actions">
+        <button id="checkLogsBtn" type="button" class="secondary">View Recent Logs</button>
+      </div>
+
+      <pre id="logsBox" class="logs hidden"></pre>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
